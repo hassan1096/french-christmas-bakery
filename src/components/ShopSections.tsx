@@ -124,7 +124,7 @@ export function Reviews({ lang, title, sub }: { lang: Lang; title: string; sub: 
                 src={santaHat}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-[12%] -top-[36%] w-[115%] max-w-none -rotate-[10deg] drop-shadow-md"
+                className="pointer-events-none absolute -right-[22%] -top-[40%] w-[92%] max-w-none -rotate-[16deg] drop-shadow-md"
               />
             </div>
             <div className="mt-2.5 flex gap-0.5">
@@ -328,7 +328,7 @@ export function WhyAndFooter({
               src={santaHat}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -right-4 -top-8 h-16 w-20 rotate-[10deg] drop-shadow-lg sm:-right-5 sm:-top-10 sm:h-20 sm:w-24"
+              className="pointer-events-none absolute -right-5 -top-11 w-24 rotate-[30deg] drop-shadow-lg sm:-right-7 sm:-top-13 sm:w-28"
             />
             <Heart className="mx-auto h-9 w-9 animate-icon-breathe text-tomato" strokeWidth={2.2} />
             <h2 className="mt-3 font-script text-3xl leading-tight text-cocoa sm:text-4xl">{readyTitle}</h2>

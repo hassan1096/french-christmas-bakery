@@ -151,7 +151,7 @@ function PackCard({ p, lang, now }: { p: Pack; lang: Lang; now: number }) {
 
 function VideoCard({ src, poster, name, lang }: { src: string; poster: string; name: string; lang: Lang }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const toggle = () => {
     const el = ref.current;
     if (!el) return;
@@ -166,8 +166,10 @@ function VideoCard({ src, poster, name, lang }: { src: string; poster: string; n
         poster={poster}
         muted
         loop
+        autoPlay
         playsInline
-        preload="none"
+        preload="auto"
+        onPlay={() => setPlaying(true)}
         onEnded={() => setPlaying(false)}
         className="aspect-[3/4] w-full object-cover"
       />
@@ -197,6 +199,18 @@ function VideoCarousel({ lang }: { lang: Lang }) {
     if (!el) return;
     el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
   };
+  // Auto-advance one page every 4s, looping back to the start (paused while hovered).
+  const hovered = useRef(false);
+  useEffect(() => {
+    const id = setInterval(() => {
+      const el = track.current;
+      if (!el || hovered.current) return;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      if (atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
+      else el.scrollBy({ left: el.clientWidth, behavior: "smooth" });
+    }, 4000);
+    return () => clearInterval(id);
+  }, []);
   const onScroll = () => {
     const el = track.current;
     if (el) setPage(Math.min(pages - 1, Math.round(el.scrollLeft / el.clientWidth)));
@@ -207,7 +221,7 @@ function VideoCarousel({ lang }: { lang: Lang }) {
       <button type="button" onClick={() => go(-1)} aria-label={T[lang].prev} className={`${arrow} left-1`}>
         <ChevronLeft className="h-4 w-4" />
       </button>
-      <div ref={track} onScroll={onScroll} className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] sm:gap-4">
+      <div ref={track} onScroll={onScroll} onMouseEnter={() => (hovered.current = true)} onMouseLeave={() => (hovered.current = false)} className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] sm:gap-4">
         {VIDEOS.map((v) => (
           <VideoCard key={v.src} src={v.src} poster={v.poster} name={v.name[lang]} lang={lang} />
         ))}
