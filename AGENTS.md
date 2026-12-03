@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The -40% intro badge is a background-removed image with the logo recoloured cream; regenerate it the same way if replaced (brown logo is invisible on the dark overlay).
