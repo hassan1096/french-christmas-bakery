@@ -137,6 +137,9 @@
 @utility motion-card { transition: transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .42s ease; &:hover { transform: translateY(-6px); box-shadow: var(--shadow-cover); } }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
+/* Gap is included per item via the half-track shift: items carry the gap, so -50% stays seamless. */
+@keyframes video-glide { to { transform: translateX(calc(-50% - 0.375rem)); } }
+@utility animate-video-glide { animation: video-glide 60s linear infinite; }
 @utility animate-video-marquee { animation: marquee 60s linear infinite; }
 @keyframes floaty { 50% { transform: translateY(-8px); } }
 @utility animate-floaty { animation: floaty 5.5s ease-in-out infinite; }

@@ -5,7 +5,7 @@ import { countdown, promotionActive } from "@/lib/shop-rules";
 import gift from "@/assets/gift.webp";
 import garlandBanner from "@/assets/garland-banner.webp";
 import specialBg from "@/assets/christmas-special-bg.webp";
-import badge40 from "@/assets/christmas-offer-40-cream-logo.png.asset.json";
+import badge40 from "@/assets/christmas-offer-cream-logo.webp.asset.json";
 
 const L = {
   fr: {
@@ -151,8 +151,8 @@ export function OfferModal({ lang, now }: { lang: Lang; now: number | null }) {
             <img
               src={badge40.url}
               alt={`Délices Maison — ${t.special} -40% ${t.packs}`}
-              width={582}
-              height={959}
+              width={880}
+              height={1450}
               className="mx-auto max-h-[58vh] w-auto drop-shadow-[0_18px_30px_rgba(0,0,0,0.55)]"
             />
           </a>

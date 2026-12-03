@@ -149,40 +149,10 @@ function PackCard({ p, lang, now }: { p: Pack; lang: Lang; now: number }) {
   );
 }
 
-function VideoCard({ src, poster, name, lang }: { src: string; poster: string; name: string; lang: Lang }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
-  const toggle = () => {
-    const el = ref.current;
-    if (!el) return;
-    if (el.paused) el.play().then(() => setPlaying(true)).catch(() => {});
-    else { el.pause(); setPlaying(false); }
-  };
+function VideoCard({ src, poster, name }: { src: string; poster: string; name: string }) {
   return (
-    <div className="motion-card relative w-[calc((100%-1.5rem)/3)] shrink-0 snap-start overflow-hidden rounded-2xl bg-cocoa-deep shadow-cover ring-2 ring-cream sm:w-[calc((100%-3rem)/4)]">
-      <video
-        ref={ref}
-        src={src}
-        poster={poster}
-        muted
-        loop
-        autoPlay
-        playsInline
-        preload="auto"
-        onPlay={() => setPlaying(true)}
-        onEnded={() => setPlaying(false)}
-        className="aspect-[3/4] w-full object-cover"
-      />
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={playing ? T[lang].pause(name) : T[lang].play(name)}
-        className="absolute inset-0 grid place-items-center"
-      >
-        <span className={`grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-cocoa shadow-cover ring-2 ring-cocoa/80 transition sm:h-14 sm:w-14 ${playing ? "opacity-0 hover:opacity-100" : ""}`}>
-          {playing ? <Pause className="h-5 w-5 fill-cocoa" /> : <Play className="ml-0.5 h-5 w-5 fill-cocoa" />}
-        </span>
-      </button>
+    <div className="relative w-[30vw] max-w-[13rem] shrink-0 overflow-hidden rounded-2xl bg-cocoa-deep shadow-cover ring-2 ring-cream sm:w-[12rem]">
+      <video src={src} poster={poster} muted loop autoPlay playsInline preload="auto" aria-label={name} className="aspect-[9/16] w-full object-cover" />
       <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-cocoa-deep/95 to-transparent px-2 pb-2 pt-6 text-center text-[0.68rem] font-extrabold leading-tight text-cream sm:text-sm">
         {name}
       </p>
@@ -190,48 +160,16 @@ function VideoCard({ src, poster, name, lang }: { src: string; poster: string; n
   );
 }
 
+/** Videos glide continuously and slowly; the track is doubled so the loop is seamless. No controls. */
 function VideoCarousel({ lang }: { lang: Lang }) {
-  const track = useRef<HTMLDivElement>(null);
-  const [page, setPage] = useState(0);
-  const pages = Math.ceil(VIDEOS.length / 3);
-  const go = (dir: number) => {
-    const el = track.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
-  };
-  // Auto-advance one page every 4s, looping back to the start (paused while hovered).
-  const hovered = useRef(false);
-  useEffect(() => {
-    const id = setInterval(() => {
-      const el = track.current;
-      if (!el || hovered.current) return;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-      if (atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
-      else el.scrollBy({ left: el.clientWidth, behavior: "smooth" });
-    }, 4000);
-    return () => clearInterval(id);
-  }, []);
-  const onScroll = () => {
-    const el = track.current;
-    if (el) setPage(Math.min(pages - 1, Math.round(el.scrollLeft / el.clientWidth)));
-  };
-  const arrow = "absolute top-1/2 z-20 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-cream text-cocoa shadow-soft ring-1 ring-border transition hover:scale-110";
+  const loop = [...VIDEOS, ...VIDEOS];
   return (
-    <div className="relative mx-auto mt-7 max-w-4xl px-9 sm:px-12">
-      <button type="button" onClick={() => go(-1)} aria-label={T[lang].prev} className={`${arrow} left-1`}>
-        <ChevronLeft className="h-4 w-4" />
-      </button>
-      <div ref={track} onScroll={onScroll} onMouseEnter={() => (hovered.current = true)} onMouseLeave={() => (hovered.current = false)} className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] sm:gap-4">
-        {VIDEOS.map((v) => (
-          <VideoCard key={v.src} src={v.src} poster={v.poster} name={v.name[lang]} lang={lang} />
-        ))}
-      </div>
-      <button type="button" onClick={() => go(1)} aria-label={T[lang].next} className={`${arrow} right-1`}>
-        <ChevronRight className="h-4 w-4" />
-      </button>
-      <div className="mt-4 flex justify-center gap-1.5" aria-hidden="true">
-        {Array.from({ length: pages }, (_, k) => (
-          <span key={k} className={`h-2 rounded-full transition-all ${k === page ? "w-6 bg-cocoa" : "w-2 bg-cocoa/25"}`} />
+    <div className="pointer-events-none relative mx-auto mt-7 max-w-5xl overflow-hidden">
+      <div className="flex w-max gap-3 animate-video-glide sm:gap-4">
+        {loop.map((v, i) => (
+          <div key={i} aria-hidden={i >= VIDEOS.length} className="pr-0">
+            <VideoCard src={v.src} poster={v.poster} name={v.name[lang]} />
+          </div>
         ))}
       </div>
     </div>
